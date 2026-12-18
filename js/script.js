@@ -1,20 +1,33 @@
-document.addEventListener('DOMContentLoaded', initFullpage);
+document.addEventListener('DOMContentLoaded', initPage);
 document.addEventListener('scroll', updateHeadLink);
-window.addEventListener('beforeunload', forceRefresh);
 
-const svgObject = document.getElementById('arrow-down');
-svgObject.addEventListener('load', initSVGInteractions);
+let originalHeadLinkHTML = '';
+let svgObject = null;
 
-function initFullpage() {
-    new fullpage('#fullpage', {
-        autoScrolling: true,
-        scrollHorizontally: true,
-    });
+function initPage() {
+    const headLink = document.querySelector('.head-link');
+    if (headLink) {
+        originalHeadLinkHTML = headLink.innerHTML;
+    }
+
+    if (document.getElementById('fullpage')) {
+        new fullpage('#fullpage', {
+            autoScrolling: true,
+            scrollHorizontally: true,
+        });
+    }
+
+    svgObject = document.getElementById('arrow-down');
+    if (svgObject) {
+        svgObject.addEventListener('load', initSVGInteractions);
+    }
 }
 
 function initSVGInteractions() {
     const svgDoc = svgObject.contentDocument;
+    if (!svgDoc) return;
     const path = svgDoc.querySelector('path');
+    if (!path) return;
 
     svgObject.addEventListener('mouseenter', () => {
         path.setAttribute('stroke-width', '3');
@@ -25,25 +38,16 @@ function initSVGInteractions() {
     });
 }
 
-function forceRefresh(event) {
-    location.reload(true);
-}
-
 function updateHeadLink() {
     const headLink = document.querySelector('.head-link');
-    const articleTitle = document.querySelector('.article-title');
+    if (!headLink) return;
 
     if (window.scrollY > 80) {
-        headLink.textContent = articleTitle.textContent;
-    } else {
-        resetHeadLink(headLink);
+        const articleTitle = document.querySelector('.article-title');
+        if (articleTitle) {
+            headLink.textContent = articleTitle.textContent;
+        }
+    } else if (originalHeadLinkHTML) {
+        headLink.innerHTML = originalHeadLinkHTML;
     }
-}
-
-function resetHeadLink(headLink) {
-    headLink.innerHTML = `
-        <a href="../index.html">首页</a> /
-        <span><a href="./PPT Design.html">作品集</a></span> /
-        <span><a href="./PPT Design.html">PPT 设计</a></span>
-    `;
 }
