@@ -1,0 +1,123 @@
+media:
+  input: site/assets/media
+  output: /assets/media
+  categories: [image]
+  rename: safe
+  maxsize: 6MB
+
+content:
+  - name: home
+    label: 首页文案
+    type: file
+    path: content/home.json
+    fields:
+      - name: page_title
+        label: 浏览器标题
+        type: string
+        required: true
+      - name: meta_description
+        label: 搜索摘要
+        type: string
+      - name: title
+        label: 大标题
+        type: string
+        required: true
+      - name: en
+        label: 英文副标
+        type: string
+      - name: tagline
+        label: 首屏短句
+        type: string
+      - name: works_title
+        label: 作品区标题
+        type: string
+      - name: works_en
+        label: 作品区英文
+        type: string
+      - name: works_summary
+        label: 作品区右侧说明
+        type: string
+      - name: footer
+        label: 页脚版权
+        type: string
+
+  - name: works
+    label: 作品
+    type: file
+    path: content/works.json
+    list: true
+    fields:
+      - name: order
+        label: 首页排序（数字越小越靠前）
+        type: number
+      - name: slug
+        label: 链接目录（英文小写，改动后旧链接失效）
+        type: string
+        required: true
+      - name: name
+        label: 卡片名称
+        type: string
+        required: true
+      - name: title
+        label: 页面标题
+        type: string
+        required: true
+      - name: en
+        label: 英文名
+        type: string
+      - name: category
+        label: 分类标签
+        type: string
+      - name: cover
+        label: 封面图
+        type: image
+        required: true
+      - name: background
+        label: 项目背景
+        type: text
+      - name: palette_image
+        label: 配色色卡图
+        type: image
+      - name: palette_text
+        label: 设计风格与配色说明
+        type: text
+      - name: fonts
+        label: 字体
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: 分类（中文字体 / 英文字体 / 装饰字体）
+            type: string
+          - name: names
+            label: 字体名称
+            type: object
+            list: true
+            fields:
+              - name: text
+                label: 名称
+                type: string
+              - name: style
+                label: 样式
+                type: select
+                options:
+                  values:
+                    - Harmony
+                    - Siyuan
+                    - Roboto
+                    - Libre
+                    - Yellowtail
+                    - Hanson
+                    - Titil
+                    - Dakai
+                    - Daoli
+                    - Douyu
+                    - Lixuke
+      - name: images
+        label: 详情展示图片
+        type: image
+        list: true
+
+settings:
+  content:
+    merge: true
