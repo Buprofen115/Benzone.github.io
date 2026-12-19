@@ -1,0 +1,16 @@
+# 旧地址 → 新地址（301 重定向）
+/pages/Design%20Portfolio.html / 301
+/pages/PPT%20Design.html / 301
+/pages/About-me.html / 301
+/pages/Friends.html / 301
+/pages/For-Living.html / 301
+
+/pages/ppt-works/BoShiTu.html /work/boshitu/ 301
+/pages/ppt-works/FuRuiKang.html /work/furuikang/ 301
+/pages/ppt-works/Mr.zhu.html /work/mr-zhu/ 301
+/pages/ppt-works/Taian-oldstreet.html /work/taian-oldstreet/ 301
+/pages/ppt-works/The-Waves.html /work/the-waves/ 301
+
+/css/* /assets/css/:splat 301
+/responive.css /assets/css/responsive.css 301
+/js/* /assets/js/:splat 301

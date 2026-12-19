@@ -2,6 +2,6 @@
   "name": "benzone",
   "compatibility_date": "2026-12-18",
   "assets": {
-    "directory": "."
+    "directory": "./site"
   }
 }
