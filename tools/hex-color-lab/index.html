@@ -53,6 +53,11 @@
   .brand-cap{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--ink-3);padding-left:12px;border-left:1px solid var(--line-2);white-space:nowrap}
   .top-note{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--ink-3);white-space:nowrap}
   .top-note::before{content:"";width:6px;height:6px;border-radius:50%;background:#2F7D4F}
+  .top-links{display:flex;align-items:center;gap:6px;margin-left:auto}
+  .top-links a{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 11px;border-radius:999px;font-size:12.5px;font-weight:500;color:var(--ink-2);border:1px solid var(--line-2);background:rgba(255,255,255,.55);white-space:nowrap;transition:color .18s ease,border-color .18s ease,background-color .18s ease}
+  .top-links a:hover,.top-links a:focus-visible{color:var(--ink);border-color:var(--ink);background:#fff;outline:none}
+  .top-links .arrow{display:inline-block;transition:transform .18s ease}
+  .top-links a:hover .arrow,.top-links a:focus-visible .arrow{transform:translateX(-2px)}
 
   .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
 
@@ -366,6 +371,8 @@
     *,*::before,*::after{transition:none !important;animation:none !important}
   }
 </style>
+<link rel="prefetch" href="https://benzone.cn/">
+<link rel="prefetch" href="../">
 </head>
 <body>
 
@@ -375,6 +382,10 @@
     <span class="brand-name">色值对照台</span>
     <span class="brand-cap">HEX → RGB · CMYK · PANTONE</span>
   </div>
+  <nav class="top-links" aria-label="返回导航">
+    <a href="../"><span class="arrow" aria-hidden="true">←</span>工具集</a>
+    <a href="https://benzone.cn/">苯真空间</a>
+  </nav>
   <div class="top-note">换算本地完成 · 色值不上传</div>
 </header>
 

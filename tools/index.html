@@ -73,18 +73,34 @@
         }
 
         .back {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
             font-size: 13px;
             color: var(--ink-2);
-            padding-bottom: 2px;
-            border-bottom: 1px solid transparent;
-            transition: border-color 0.2s ease, color 0.2s ease;
+            padding: 6px 13px;
+            border: 1px solid var(--line-2);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.55);
+            transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
         }
 
         .back:hover,
         .back:focus-visible {
             color: var(--ink);
             border-color: var(--ink);
+            background: #fff;
             outline: none;
+        }
+
+        .back .arrow {
+            display: inline-block;
+            transition: transform 0.18s ease;
+        }
+
+        .back:hover .arrow,
+        .back:focus-visible .arrow {
+            transform: translateX(-2px);
         }
 
         main {
@@ -281,12 +297,13 @@
             }
         }
     </style>
+    <link rel="prefetch" href="https://benzone.cn/">
 </head>
 <body>
     <div class="wrap">
         <header>
             <a class="brand" href="https://benzone.cn/">苯真空间 <span>BENZONE TOOLS</span></a>
-            <a class="back" href="https://benzone.cn/">返回主页</a>
+            <a class="back" href="https://benzone.cn/"><span class="arrow" aria-hidden="true">←</span>返回主页</a>
         </header>
     </div>
 
