@@ -1,6 +1,7 @@
 :root {
     --bg: #242424;
     --ink: #F0F0F0;
+    --soft: #C9C7C1;
     --ink-soft: #C9C7C1;
     --muted: #9A9892;
     --line: rgba(240, 240, 240, 0.14);
@@ -36,7 +37,7 @@ a {
     text-decoration: none;
 }
 
-/* 首页顶部栏 */
+/* 顶部栏 */
 .site-head {
     max-width: var(--max);
     margin: 0 auto;
@@ -83,12 +84,17 @@ a {
     outline: none;
 }
 
-/* 首屏文字 */
-.intro {
+.site-nav a.current {
+    color: var(--ink);
+    border-color: var(--ink);
+}
+
+/* 首屏文字（首页入口页） */
+.gateway {
+    width: 100%;
     max-width: var(--max);
     margin: 0 auto;
-    padding: clamp(48px, 9vw, 108px) var(--gutter) clamp(40px, 6vw, 72px);
-    border-bottom: 1px solid var(--line);
+    padding: clamp(56px, 11vw, 132px) var(--gutter) clamp(40px, 6vw, 72px);
 }
 
 .home-title {
@@ -109,48 +115,251 @@ a {
 
 .home-tagline {
     margin-top: clamp(24px, 4vw, 40px);
-    font-family: 'Siyuan', 'Songti SC', serif;
+    font-family: 'Siyuan', 'Songti SC', 'STSong', 'Noto Serif SC', serif;
     font-size: clamp(16px, 2vw, 21px);
     color: var(--ink-soft);
 }
 
-/* 作品列表 */
-.works {
-    max-width: calc(var(--max) + var(--gutter) * 2);
-    margin: 0 auto;
-    padding: clamp(36px, 5vw, 60px) var(--gutter) clamp(56px, 8vw, 104px);
+.entries {
+    margin-top: clamp(56px, 9vw, 104px);
+    border-top: 1px solid var(--line);
 }
 
-.section-head {
+.entry {
+    display: flex;
+    align-items: baseline;
+    gap: 22px;
+    padding: 26px 4px;
+    border-bottom: 1px solid var(--line);
+    transition: padding-left 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+}
+
+.entry:hover,
+.entry:focus-visible {
+    padding-left: 14px;
+    background: rgba(240, 240, 240, 0.035);
+    outline: none;
+}
+
+.entry .no {
+    font-family: 'Titil', 'Harmony', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    min-width: 26px;
+}
+
+.entry .name {
+    font-size: clamp(20px, 2.6vw, 28px);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+}
+
+.entry .sub {
+    font-family: 'Titil', 'Harmony', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    color: var(--muted);
+    text-transform: uppercase;
+}
+
+.entry .arrow {
+    margin-left: 6px;
+    font-size: 15px;
+    color: var(--muted);
+    transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.entry:hover .arrow,
+.entry:focus-visible .arrow {
+    transform: translateX(5px);
+    color: var(--ink);
+}
+
+/* 列表页 */
+.page {
+    width: 100%;
+    max-width: calc(var(--max) + var(--gutter) * 2);
+    margin: 0 auto;
+    padding: clamp(28px, 4vw, 48px) var(--gutter) 56px;
+}
+
+.crumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    padding-bottom: 2px;
+    border-bottom: 1px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.crumb:hover,
+.crumb:focus-visible {
+    color: var(--ink);
+    border-color: var(--ink);
+    outline: none;
+}
+
+.list-head {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 8px 24px;
-    margin-bottom: clamp(24px, 3vw, 36px);
+    margin-top: clamp(20px, 3vw, 32px);
+    margin-bottom: clamp(24px, 3.4vw, 40px);
 }
 
-.section-head h2 {
-    font-size: 15px;
-    font-weight: 500;
-    letter-spacing: 0.12em;
+.list-head h1 {
+    font-family: 'Kingsoft', 'Harmony', serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
 }
 
-.section-head h2 span {
-    margin-left: 8px;
+.list-head h1 span {
+    margin-left: 12px;
     font-family: 'Titil', 'Harmony', sans-serif;
     font-size: 11px;
-    font-weight: 400;
-    letter-spacing: 0.22em;
+    letter-spacing: 0.24em;
     color: var(--muted);
 }
 
-.section-count {
+.list-count {
     font-size: 12px;
     color: var(--muted);
     letter-spacing: 0.04em;
 }
 
+/* 设计页筛选 */
+.list-tools {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.filter {
+    position: relative;
+}
+
+.filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 13px;
+    font-family: 'Harmony', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: var(--soft);
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.filter-btn:hover,
+.filter-btn:focus-visible {
+    color: var(--ink);
+    border-color: var(--ink);
+    outline: none;
+}
+
+.filter-btn.on {
+    color: #161615;
+    background: var(--ink);
+    border-color: var(--ink);
+}
+
+.filter-btn .chev {
+    transition: transform 0.2s ease;
+}
+
+.filter-btn[aria-expanded="true"] .chev {
+    transform: rotate(180deg);
+}
+
+.filter-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 30;
+    min-width: 188px;
+    padding: 6px;
+    background: #2C2C2C;
+    border: 1px solid rgba(240, 240, 240, 0.16);
+    border-radius: 8px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    display: none;
+}
+
+.filter-menu.open {
+    display: block;
+    animation: menuIn 0.16s ease;
+}
+
+@keyframes menuIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.filter-opt {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 9px 10px;
+    background: none;
+    border: 0;
+    border-radius: 5px;
+    color: var(--soft);
+    font-family: 'Harmony', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    text-align: left;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.filter-opt:hover,
+.filter-opt:focus-visible {
+    background: rgba(240, 240, 240, 0.08);
+    color: var(--ink);
+    outline: none;
+}
+
+.filter-opt.active {
+    background: rgba(240, 240, 240, 0.12);
+    color: var(--ink);
+}
+
+.filter-opt .cnt {
+    font-family: 'Titil', 'Harmony', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+}
+
+.empty-state {
+    display: none;
+    padding: 40px 0 8px;
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+}
+
+.empty-state.show {
+    display: block;
+}
+
+/* 作品卡片 */
 .works-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -222,6 +431,89 @@ a {
     letter-spacing: 0.06em;
     color: #B5B3AD;
     white-space: nowrap;
+}
+
+/* 策划详情页 */
+.detail {
+    width: 100%;
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: clamp(20px, 3vw, 36px) var(--gutter) 64px;
+}
+
+.detail-title {
+    margin-top: clamp(24px, 3.4vw, 40px);
+    font-family: 'Kingsoft', 'Harmony', serif;
+    font-size: clamp(28px, 4.4vw, 44px);
+    font-weight: 400;
+    line-height: 1.3;
+    letter-spacing: 0.04em;
+}
+
+.detail-en {
+    margin-top: 8px;
+    font-family: 'Titil', 'Harmony', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+}
+
+.detail-block {
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+}
+
+.detail-block h2 {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    color: var(--soft);
+    margin-bottom: 10px;
+}
+
+.detail-block h2 span {
+    margin-left: 8px;
+    font-family: 'Titil', 'Harmony', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    font-weight: 400;
+}
+
+.detail-block p {
+    max-width: 46em;
+    font-size: 15px;
+    color: var(--soft);
+    line-height: 1.9;
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.step {
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    padding: 14px 12px;
+    background: rgba(240, 240, 240, 0.03);
+}
+
+.step .n {
+    font-family: 'Titil', 'Harmony', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+}
+
+.step .t {
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--ink);
+    letter-spacing: 0.04em;
 }
 
 /* 页脚 */

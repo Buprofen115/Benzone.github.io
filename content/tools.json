@@ -1,0 +1,37 @@
+{
+  "page_title": "工具集 · 苯真空间 Benzone",
+  "meta_description": "苯真空间的小工具集合：色值换算等，在浏览器里直接使用。",
+  "eyebrow": "TOOLS",
+  "title": "工具集",
+  "lead": "一些在浏览器里直接用的小工具，围绕设计与前端工作中的细碎需求持续添加。",
+  "section_title": "全部工具",
+  "section_en": "ALL TOOLS",
+  "icon": {
+    "background": "#FFFFFF",
+    "colors": [
+      "#E4002B",
+      "#FFCD00",
+      "#005EB8",
+      "#161615"
+    ]
+  },
+  "tools": [
+    {
+      "order": 1,
+      "href": "./hex-color-lab/",
+      "name": "色值对照台",
+      "en": "HEX → RGB / CMYK / PANTONE",
+      "desc": "输入 HEX 色值，实时换算 RGB 与近似 CMYK，并按光面印刷、胶版纸印刷、纺织软装三套潘通色卡分别推荐最接近的色号。",
+      "open_label": "打开工具",
+      "swatches": [
+        "#E4002B",
+        "#FFCD00",
+        "#005EB8",
+        "#161615"
+      ]
+    }
+  ],
+  "footer": "© 2026 工具集",
+  "credit": "Designed by Benzone",
+  "credit_url": "https://benzone.cn/"
+}

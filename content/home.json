@@ -4,8 +4,25 @@
   "title": "苯真空间",
   "en": "BENZONE",
   "tagline": "Per aspera ad astra.",
-  "works_title": "精选作品",
-  "works_en": "SELECTED WORKS",
-  "works_summary": "05 个项目 · PPT 设计",
+  "entries": [
+    {
+      "order": 1,
+      "name": "设计",
+      "sub": "Design Works",
+      "href": "/works/presentation/"
+    },
+    {
+      "order": 2,
+      "name": "策划",
+      "sub": "Strategy & Proposal",
+      "href": "/works/strategy/"
+    },
+    {
+      "order": 3,
+      "name": "工具",
+      "sub": "Tools",
+      "href": "https://tools.benzone.cn/"
+    }
+  ],
   "footer": "© 2026 苯真空间 Benzone"
 }

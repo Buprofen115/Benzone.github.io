@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
+    <title>设计 · 苯真空间 BENZONE</title>
+    <meta name="description" content="苯真空间的设计作品：演示设计、品牌设计等。">
+    <link rel="icon" href="/assets/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="/assets/css/fonts.css">
+    <link rel="stylesheet" href="/assets/css/site.css">
+    <link rel="stylesheet" href="/assets/css/responsive.css">
+    <script src="/assets/js/filter.js" defer></script>
+</head>
+<body>
+    <header class="site-head">
+        <a class="brand" href="/" aria-label="苯真空间 BENZONE 首页">苯真空间 <span>BENZONE</span></a>
+        <nav class="site-nav" aria-label="主导航">
+            <a href="/works/presentation/" class="current">设计</a>
+            <a href="/works/strategy/">策划</a>
+            <a href="https://tools.benzone.cn/">工具 ↗</a>
+        </nav>
+    </header>
+
+    <main class="page">
+        <a class="crumb" href="/"><span aria-hidden="true">←</span> 首页</a>
+        <div class="list-head">
+            <h1>设计 <span>DESIGN WORKS</span></h1>
+            <div class="list-tools">
+                <span class="list-count" id="workCount">03 个项目</span>
+                <div class="filter">
+                    <button class="filter-btn" id="filterBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="filterMenu">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg>
+                        <span class="filter-label">筛选</span>
+                        <svg class="chev" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                    </button>
+                    <div class="filter-menu" id="filterMenu" role="menu" aria-label="按类别筛选">
+                        <button class="filter-opt active" type="button" role="menuitemradio" aria-checked="true" data-cat="全部"><span class="lbl">全部</span><span class="cnt">03</span></button>
+                        <button class="filter-opt" type="button" role="menuitemradio" aria-checked="false" data-cat="演示设计"><span class="lbl">演示设计</span><span class="cnt">01</span></button>
+                        <button class="filter-opt" type="button" role="menuitemradio" aria-checked="false" data-cat="品牌设计"><span class="lbl">品牌设计</span><span class="cnt">02</span></button>
+                        <button class="filter-opt" type="button" role="menuitemradio" aria-checked="false" data-cat="Logo设计"><span class="lbl">Logo设计</span><span class="cnt">00</span></button>
+                        <button class="filter-opt" type="button" role="menuitemradio" aria-checked="false" data-cat="平面设计"><span class="lbl">平面设计</span><span class="cnt">00</span></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="works-grid">
+            <a class="work-card" href="/work/mr-zhu/" data-cat="品牌设计">
+                <div class="work-cover">
+                    <img src="/assets/media/mr-zhu-01.jpg" alt="竹先生品牌PPT设计封面" loading="lazy" decoding="async">
+                </div>
+                <div class="work-meta">
+                    <h3 class="work-name">竹先生</h3>
+                    <p class="work-en">Mr.Bamboo</p>
+                    <span class="work-tag">品牌设计</span>
+                </div>
+            </a>
+
+            <a class="work-card" href="/work/boshitu/" data-cat="品牌设计">
+                <div class="work-cover">
+                    <img src="/assets/media/boshitu-01.jpg" alt="博仕图品牌PPT设计封面" loading="lazy" decoding="async">
+                </div>
+                <div class="work-meta">
+                    <h3 class="work-name">博仕图</h3>
+                    <p class="work-en">BoShiTu</p>
+                    <span class="work-tag">品牌设计</span>
+                </div>
+            </a>
+
+            <a class="work-card" href="/work/furuikang/" data-cat="演示设计">
+                <div class="work-cover">
+                    <img src="/assets/media/furuikang-01.jpg" alt="福睿康企业介绍资料封面" loading="lazy" decoding="async">
+                </div>
+                <div class="work-meta">
+                    <h3 class="work-name">福睿康</h3>
+                    <p class="work-en">FuRuiKang</p>
+                    <span class="work-tag">演示设计</span>
+                </div>
+            </a>
+        </div>
+        <p class="empty-state" id="workEmpty">该类目暂无公开项目</p>
+    </main>
+</body>
+</html>

@@ -51,8 +51,6 @@
   .brand-mark i{display:block;border-radius:3px}
   .brand-name{font-size:15px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
   .brand-cap{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--ink-3);padding-left:12px;border-left:1px solid var(--line-2);white-space:nowrap}
-  .top-note{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--ink-3);white-space:nowrap}
-  .top-note::before{content:"";width:6px;height:6px;border-radius:50%;background:#2F7D4F}
   .top-links{display:flex;align-items:center;gap:6px;margin-left:auto}
   .top-links a{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 11px;border-radius:999px;font-size:12.5px;font-weight:500;color:var(--ink-2);border:1px solid var(--line-2);background:rgba(255,255,255,.55);white-space:nowrap;transition:color .18s ease,border-color .18s ease,background-color .18s ease}
   .top-links a:hover,.top-links a:focus-visible{color:var(--ink);border-color:var(--ink);background:#fff;outline:none}
@@ -319,6 +317,8 @@
     margin-top:48px;padding:22px 0 40px;border-top:1px solid var(--line);
     display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;font-size:12px;color:var(--ink-4);
   }
+  .foot a{color:var(--ink-4);letter-spacing:.04em;border-bottom:1px solid transparent;padding-bottom:1px;transition:color .2s ease,border-color .2s ease}
+  .foot a:hover,.foot a:focus-visible{color:var(--ink);border-color:var(--ink);outline:none}
 
   .toast{
     position:fixed;left:50%;bottom:30px;z-index:70;max-width:calc(100vw - 32px);
@@ -339,7 +339,7 @@
   @media (max-width:640px){
     .topbar{padding:18px 18px 8px}
     .wrap{padding:0 18px}
-    .brand-cap,.top-note{display:none}
+    .brand-cap{display:none}
     .swatch{min-height:236px;padding:20px;border-radius:20px}
     .swatch-hex{font-size:42px}
     .panel{padding:20px 18px 16px;border-radius:20px}
@@ -384,9 +384,7 @@
   </div>
   <nav class="top-links" aria-label="返回导航">
     <a href="../"><span class="arrow" aria-hidden="true">←</span>工具集</a>
-    <a href="https://benzone.cn/">苯真空间</a>
   </nav>
-  <div class="top-note">换算本地完成 · 色值不上传</div>
 </header>
 
 <main class="wrap">
@@ -601,8 +599,8 @@
   </section>
 
   <footer class="foot">
-    <span>色值对照台 · 所有换算在当前浏览器本地完成</span>
-    <span>Pantone® 为潘通公司商标，本工具与其无关联</span>
+    <span>© 2026 色值对照台</span>
+    <a href="https://benzone.cn/">Designed by Benzone</a>
   </footer>
 </main>
 

@@ -1,317 +1,122 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="color-scheme" content="light">
-    <title>工具集 · 苯真空间 Benzone</title>
-    <meta name="description" content="苯真空间的在线小工具集合：全部在浏览器本地运行，输入和文件只留在你的设备上。">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffffff'/%3E%3Crect x='6' y='6' width='9' height='9' rx='2' fill='%23E4002B'/%3E%3Crect x='17' y='6' width='9' height='9' rx='2' fill='%23FFCD00'/%3E%3Crect x='6' y='17' width='9' height='9' rx='2' fill='%23005EB8'/%3E%3Crect x='17' y='17' width='9' height='9' rx='2' fill='%23161615'/%3E%3C/svg%3E">
-    <style>
-        :root {
-            --bg: #F2F1ED;
-            --card: #FFFFFF;
-            --ink: #161615;
-            --ink-2: #3D3C37;
-            --ink-3: #6B6962;
-            --line: #E5E2DA;
-            --line-2: #D8D5CC;
-            --red: #C8102E;
-            --max: 1040px;
-            --gutter: clamp(20px, 5vw, 48px);
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>工具集 · 苯真空间 Benzone</title>
+<meta name="description" content="苯真空间的小工具集合：色值换算等，在浏览器里直接使用。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2032%2032'%3E%3Crect%20width%3D'32'%20height%3D'32'%20rx%3D'7'%20fill%3D'%23FFFFFF'%2F%3E%3Crect%20x%3D'6'%20y%3D'6'%20width%3D'9'%20height%3D'9'%20rx%3D'2'%20fill%3D'%23E4002B'%2F%3E%3Crect%20x%3D'17'%20y%3D'6'%20width%3D'9'%20height%3D'9'%20rx%3D'2'%20fill%3D'%23FFCD00'%2F%3E%3Crect%20x%3D'6'%20y%3D'17'%20width%3D'9'%20height%3D'9'%20rx%3D'2'%20fill%3D'%23005EB8'%2F%3E%3Crect%20x%3D'17'%20y%3D'17'%20width%3D'9'%20height%3D'9'%20rx%3D'2'%20fill%3D'%23161615'%2F%3E%3C%2Fsvg%3E">
+<style>
+    :root {
+        --l-bg: #F2F1ED;
+        --l-ink: #161615;
+        --l-ink2: #3D3C37;
+        --l-ink3: #6B6962;
+        --l-line: #E5E2DA;
+        --l-line2: #D8D5CC;
+        --max: 1040px;
+        --gutter: clamp(20px, 5vw, 48px);
+        --latin: 'Titill', Georgia, 'Times New Roman', serif;
+    }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+        background: var(--l-bg);
+        color: var(--l-ink);
+        font-family: 'Harmony', 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
 
-        body {
-            background: var(--bg);
-            color: var(--ink);
-            font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif;
-            line-height: 1.65;
-            -webkit-font-smoothing: antialiased;
-        }
+    .t-head {
+        width: 100%;
+        max-width: calc(var(--max) + var(--gutter) * 2);
+        margin: 0 auto;
+        padding: 28px var(--gutter);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        border-bottom: 1px solid var(--l-line);
+    }
+    .t-brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .t-mark { width: 24px; height: 24px; flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; padding: 0; }
+    .t-mark i { display: block; border-radius: 3px; }
+    .t-name { font-size: 15px; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap; }
+    .t-cap { font-family: var(--latin); font-size: 11px; letter-spacing: 0.08em; color: var(--l-ink3); padding-left: 12px; border-left: 1px solid var(--l-line2); white-space: nowrap; }
 
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
+    .t-main {
+        width: 100%;
+        max-width: calc(var(--max) + var(--gutter) * 2);
+        margin: 0 auto;
+        padding: clamp(40px, 7vw, 84px) var(--gutter) 48px;
+    }
+    .t-eyebrow { font-size: 11px; letter-spacing: 0.24em; color: var(--l-ink3); }
+    .t-main h1 { margin-top: 14px; font-size: clamp(38px, 6.6vw, 68px); font-weight: 650; line-height: 1.1; letter-spacing: -0.01em; }
+    .t-lead { max-width: 34em; margin-top: 18px; font-size: 16px; color: var(--l-ink2); }
 
-        .wrap {
-            max-width: calc(var(--max) + var(--gutter) * 2);
-            margin: 0 auto;
-            padding-left: var(--gutter);
-            padding-right: var(--gutter);
-        }
+    .tool-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; margin-top: clamp(36px, 5vw, 56px); margin-bottom: 18px; }
+    .tool-head h2 { font-size: 14px; font-weight: 650; letter-spacing: 0.08em; }
+    .tool-head h2 span { margin-left: 8px; font-family: var(--latin); font-size: 11px; font-weight: 400; letter-spacing: 0.18em; color: var(--l-ink3); }
+    .tool-count { font-size: 12px; color: var(--l-ink3); }
+    .tool-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .tool-card {
+        display: block;
+        border: 1px solid var(--l-line);
+        background: #fff;
+        border-radius: 10px;
+        padding: 0 0 22px;
+        overflow: hidden;
+        transition: border-color 0.2s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .tool-card:hover, .tool-card:focus-visible { border-color: var(--l-ink); transform: translateY(-2px); outline: none; box-shadow: 0 8px 24px rgba(22, 22, 21, 0.08); }
+    .swatches { display: grid; grid-template-columns: repeat(4, 1fr); height: 78px; margin-bottom: 18px; }
+    .tool-card h3 { padding: 0 20px; font-size: 19px; font-weight: 650; letter-spacing: 0.02em; }
+    .tool-en { padding: 4px 20px 0; font-family: var(--latin); font-size: 11px; letter-spacing: 0.12em; color: var(--l-ink3); }
+    .tool-desc { padding: 10px 20px 0; font-size: 13.5px; color: var(--l-ink2); line-height: 1.7; }
+    .tool-open { display: inline-block; margin: 16px 20px 0; font-size: 12px; color: var(--l-ink); border-bottom: 1px solid var(--l-ink); padding-bottom: 1px; }
 
-        header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-            padding-top: 28px;
-            padding-bottom: 28px;
-            border-bottom: 1px solid var(--line);
-        }
+    .t-foot {
+        width: 100%;
+        max-width: calc(var(--max) + var(--gutter) * 2);
+        margin: 0 auto;
+        padding: 22px var(--gutter) 30px;
+        border-top: 1px solid var(--l-line);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 12px;
+        color: var(--l-ink3);
+    }
+    .t-credit { color: var(--l-ink3); letter-spacing: 0.04em; border-bottom: 1px solid transparent; padding-bottom: 1px; transition: color 0.2s ease, border-color 0.2s ease; }
+    .t-credit:hover, .t-credit:focus-visible { color: var(--l-ink); border-color: var(--l-ink); outline: none; }
 
-        .brand {
-            display: flex;
-            align-items: baseline;
-            gap: 10px;
-            font-weight: 600;
-            letter-spacing: 0.04em;
-        }
-
-        .brand span {
-            font-size: 11px;
-            font-weight: 500;
-            letter-spacing: 0.2em;
-            color: var(--ink-3);
-        }
-
-        .back {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 13px;
-            color: var(--ink-2);
-            padding: 6px 13px;
-            border: 1px solid var(--line-2);
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.55);
-            transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
-        }
-
-        .back:hover,
-        .back:focus-visible {
-            color: var(--ink);
-            border-color: var(--ink);
-            background: #fff;
-            outline: none;
-        }
-
-        .back .arrow {
-            display: inline-block;
-            transition: transform 0.18s ease;
-        }
-
-        .back:hover .arrow,
-        .back:focus-visible .arrow {
-            transform: translateX(-2px);
-        }
-
-        main {
-            padding-top: clamp(48px, 8vw, 96px);
-            padding-bottom: clamp(56px, 9vw, 112px);
-        }
-
-        .eyebrow {
-            font-size: 11px;
-            letter-spacing: 0.24em;
-            color: var(--ink-3);
-        }
-
-        h1 {
-            margin-top: 14px;
-            font-size: clamp(40px, 7vw, 72px);
-            font-weight: 650;
-            line-height: 1.1;
-            letter-spacing: -0.01em;
-        }
-
-        .lead {
-            max-width: 34em;
-            margin-top: 20px;
-            font-size: 16px;
-            color: var(--ink-2);
-        }
-
-        .privacy {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            margin-top: 18px;
-            padding: 6px 12px;
-            border: 1px solid var(--line-2);
-            border-radius: 999px;
-            font-size: 12px;
-            color: var(--ink-3);
-            background: rgba(255, 255, 255, 0.5);
-        }
-
-        .privacy::before {
-            content: '';
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: #2E7D4F;
-        }
-
-        .tool-head {
-            display: flex;
-            align-items: baseline;
-            justify-content: space-between;
-            gap: 12px 24px;
-            flex-wrap: wrap;
-            margin-top: clamp(40px, 6vw, 64px);
-            margin-bottom: 18px;
-        }
-
-        .tool-head h2 {
-            font-size: 14px;
-            font-weight: 600;
-            letter-spacing: 0.1em;
-        }
-
-        .tool-head h2 span {
-            margin-left: 8px;
-            font-size: 11px;
-            font-weight: 500;
-            letter-spacing: 0.18em;
-            color: var(--ink-3);
-        }
-
-        .tool-count {
-            font-size: 12px;
-            color: var(--ink-3);
-        }
-
-        .tool-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 16px;
-        }
-
-        .tool-card {
-            display: flex;
-            flex-direction: column;
-            min-height: 240px;
-            padding: 26px;
-            background: var(--card);
-            border: 1px solid var(--line);
-            border-radius: 10px;
-            transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .tool-card:hover,
-        .tool-card:focus-visible {
-            border-color: var(--ink);
-            transform: translateY(-2px);
-            box-shadow: 0 10px 28px rgba(22, 22, 21, 0.07);
-            outline: none;
-        }
-
-        .swatches {
-            display: grid;
-            grid-template-columns: repeat(4, 16px);
-            gap: 4px;
-            margin-bottom: 22px;
-        }
-
-        .swatches span {
-            width: 16px;
-            height: 16px;
-            border-radius: 4px;
-        }
-
-        .tool-card h3 {
-            font-size: 21px;
-            font-weight: 600;
-            line-height: 1.35;
-        }
-
-        .tool-en {
-            margin-top: 4px;
-            font-size: 11px;
-            letter-spacing: 0.14em;
-            color: var(--ink-3);
-        }
-
-        .tool-desc {
-            max-width: 42em;
-            margin-top: 14px;
-            font-size: 14px;
-            color: var(--ink-2);
-            flex: 1;
-        }
-
-        .open {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            margin-top: 24px;
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--red);
-        }
-
-        .open::after {
-            content: '→';
-            transition: transform 0.2s ease;
-        }
-
-        .tool-card:hover .open::after {
-            transform: translateX(3px);
-        }
-
-        footer {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 8px 20px;
-            padding-top: 24px;
-            padding-bottom: 36px;
-            border-top: 1px solid var(--line);
-            font-size: 12px;
-            color: var(--ink-3);
-        }
-
-        footer a {
-            color: var(--ink-2);
-            border-bottom: 1px solid transparent;
-        }
-
-        footer a:hover {
-            border-color: var(--ink-2);
-        }
-
-        @media (max-width: 680px) {
-            .tool-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .tool-card {
-                min-height: 0;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *,
-            *::before,
-            *::after {
-                transition-duration: 0.01ms !important;
-            }
-        }
-    </style>
-    <link rel="prefetch" href="https://benzone.cn/">
+    @media (max-width: 720px) {
+        .tool-grid { grid-template-columns: 1fr; }
+        .t-cap { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        * { transition: none !important; }
+    }
+</style>
+<link rel="prefetch" href="https://benzone.cn/">
 </head>
 <body>
-    <div class="wrap">
-        <header>
-            <a class="brand" href="https://benzone.cn/">苯真空间 <span>BENZONE TOOLS</span></a>
-            <a class="back" href="https://benzone.cn/"><span class="arrow" aria-hidden="true">←</span>返回主页</a>
-        </header>
-    </div>
+    <header class="t-head">
+        <div class="t-brand">
+            <span class="t-mark" aria-hidden="true" style="background:#FFFFFF"><i style="background:#E4002B"></i><i style="background:#FFCD00"></i><i style="background:#005EB8"></i><i style="background:#161615"></i></span>
+            <span class="t-name">工具集</span>
+            <span class="t-cap">TOOLS</span>
+        </div>
+    </header>
 
-    <main class="wrap">
-        <p class="eyebrow">TOOLS / 苯真空间</p>
+    <main class="t-main">
+        <p class="t-eyebrow">TOOLS</p>
         <h1>工具集</h1>
-        <p class="lead">一些在浏览器里直接用的小工具，围绕设计与前端工作中的细碎需求持续添加。</p>
-        <p class="privacy">全部在本地运算，输入与文件不会上传</p>
+        <p class="t-lead">一些在浏览器里直接用的小工具，围绕设计与前端工作中的细碎需求持续添加。</p>
 
         <div class="tool-head">
             <h2>全部工具 <span>ALL TOOLS</span></h2>
@@ -320,23 +125,18 @@
 
         <section class="tool-grid" aria-label="工具列表">
             <a class="tool-card" href="./hex-color-lab/">
-                <div class="swatches" aria-hidden="true">
-                    <span style="background:#E4002B"></span>
-                    <span style="background:#FFCD00"></span>
-                    <span style="background:#005EB8"></span>
-                    <span style="background:#161615"></span>
-                </div>
+                <div class="swatches" aria-hidden="true"><span style="background:#E4002B"></span><span style="background:#FFCD00"></span><span style="background:#005EB8"></span><span style="background:#161615"></span></div>
                 <h3>色值对照台</h3>
                 <p class="tool-en">HEX → RGB / CMYK / PANTONE</p>
                 <p class="tool-desc">输入 HEX 色值，实时换算 RGB 与近似 CMYK，并按光面印刷、胶版纸印刷、纺织软装三套潘通色卡分别推荐最接近的色号。</p>
-                <span class="open">打开工具</span>
+                <span class="tool-open">打开工具</span>
             </a>
         </section>
     </main>
 
-    <footer class="wrap">
-        <span>© 2026 苯真空间 Benzone</span>
-        <a href="https://benzone.cn/">benzone.cn</a>
+    <footer class="t-foot">
+        <span>© 2026 工具集</span>
+        <a class="t-credit" href="https://benzone.cn/">Designed by Benzone</a>
     </footer>
 </body>
 </html>

@@ -28,27 +28,37 @@ content:
       - name: tagline
         label: 首屏短句
         type: string
-      - name: works_title
-        label: 作品区标题
-        type: string
-      - name: works_en
-        label: 作品区英文
-        type: string
-      - name: works_summary
-        label: 作品区右侧说明
-        type: string
+      - name: entries
+        label: 首屏入口（设计 / 策划 / 工具）
+        type: object
+        list: true
+        fields:
+          - name: order
+            label: 排序（数字越小越靠前）
+            type: number
+          - name: name
+            label: 入口名称
+            type: string
+            required: true
+          - name: sub
+            label: 英文副标
+            type: string
+          - name: href
+            label: 链接地址
+            type: string
+            required: true
       - name: footer
         label: 页脚版权
         type: string
 
   - name: works
-    label: 作品
+    label: 设计作品
     type: file
     path: content/works.json
     list: true
     fields:
       - name: order
-        label: 首页排序（数字越小越靠前）
+        label: 列表排序（数字越小越靠前）
         type: number
       - name: slug
         label: 链接目录（英文小写，改动后旧链接失效）
@@ -65,9 +75,19 @@ content:
       - name: en
         label: 英文名
         type: string
-      - name: category
-        label: 分类标签
-        type: string
+      - name: sub_category
+        label: 细分类别（卡片右下角标签与筛选项）
+        type: select
+        options:
+          values:
+            - 演示设计
+            - 品牌设计
+            - Logo设计
+            - 平面设计
+            - 策划
+      - name: archived
+        label: 已归档（勾选后不在列表与筛选中显示，详情页保留）
+        type: boolean
       - name: cover
         label: 封面图
         type: image
@@ -117,6 +137,127 @@ content:
         label: 详情展示图片
         type: image
         list: true
+
+  - name: strategy
+    label: 策划项目
+    type: file
+    path: content/strategy.json
+    list: true
+    fields:
+      - name: order
+        label: 排序（数字越小越靠前）
+        type: number
+      - name: slug
+        label: 链接目录（英文小写）
+        type: string
+        required: true
+      - name: name
+        label: 项目标题（列表卡片与详情页大标题）
+        type: string
+        required: true
+      - name: en
+        label: 英文副标
+        type: string
+      - name: en_note
+        label: 英文副标后的括注（例如“节选”）
+        type: string
+      - name: tag
+        label: 卡片右下角标签
+        type: string
+      - name: cover_gradient
+        label: 列表封面背景（CSS 渐变，例如 linear-gradient(135deg,#201C18 0%,#3A2E22 60%,#7A5C34 125%)）
+        type: string
+      - name: brief
+        label: 命题与难点
+        type: text
+      - name: judgement
+        label: 判断
+        type: text
+      - name: framework
+        label: 框架步骤（按顺序，每行一步）
+        type: string
+        list: true
+      - name: role
+        label: 角色
+        type: string
+
+  - name: tools
+    label: 工具集页面
+    type: file
+    path: content/tools.json
+    fields:
+      - name: page_title
+        label: 浏览器标题
+        type: string
+        required: true
+      - name: meta_description
+        label: 搜索摘要
+        type: string
+      - name: eyebrow
+        label: 顶部小字
+        type: string
+      - name: title
+        label: 大标题
+        type: string
+        required: true
+      - name: lead
+        label: 引导语
+        type: text
+      - name: section_title
+        label: 列表区标题
+        type: string
+      - name: section_en
+        label: 列表区英文
+        type: string
+      - name: icon
+        label: 站点图标（页头标志与 favicon 共用）
+        type: object
+        fields:
+          - name: background
+            label: 图标底色（十六进制，如 #FFFFFF）
+            type: string
+          - name: colors
+            label: 四格颜色（顺序：左上、右上、左下、右下）
+            type: string
+            list: true
+      - name: tools
+        label: 工具列表
+        type: object
+        list: true
+        fields:
+          - name: order
+            label: 排序（数字越小越靠前）
+            type: number
+          - name: href
+            label: 链接地址
+            type: string
+            required: true
+          - name: name
+            label: 工具名称
+            type: string
+            required: true
+          - name: en
+            label: 英文说明
+            type: string
+          - name: desc
+            label: 工具说明
+            type: text
+          - name: open_label
+            label: 按钮文字
+            type: string
+          - name: swatches
+            label: 卡片顶部色块（4 个十六进制色值）
+            type: string
+            list: true
+      - name: footer
+        label: 页脚版权
+        type: string
+      - name: credit
+        label: 页脚署名链接文字
+        type: string
+      - name: credit_url
+        label: 署名链接地址
+        type: string
 
 settings:
   content:
