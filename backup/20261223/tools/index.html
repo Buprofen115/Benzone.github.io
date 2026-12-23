@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light">
+    <title>工具集 · 苯真空间 Benzone</title>
+    <meta name="description" content="苯真空间的在线小工具集合：全部在浏览器本地运行，输入和文件只留在你的设备上。">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffffff'/%3E%3Crect x='6' y='6' width='9' height='9' rx='2' fill='%23E4002B'/%3E%3Crect x='17' y='6' width='9' height='9' rx='2' fill='%23FFCD00'/%3E%3Crect x='6' y='17' width='9' height='9' rx='2' fill='%23005EB8'/%3E%3Crect x='17' y='17' width='9' height='9' rx='2' fill='%23161615'/%3E%3C/svg%3E">
+    <style>
+        :root {
+            --bg: #F2F1ED;
+            --card: #FFFFFF;
+            --ink: #161615;
+            --ink-2: #3D3C37;
+            --ink-3: #6B6962;
+            --line: #E5E2DA;
+            --line-2: #D8D5CC;
+            --red: #C8102E;
+            --max: 1040px;
+            --gutter: clamp(20px, 5vw, 48px);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .wrap {
+            max-width: calc(var(--max) + var(--gutter) * 2);
+            margin: 0 auto;
+            padding-left: var(--gutter);
+            padding-right: var(--gutter);
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding-top: 28px;
+            padding-bottom: 28px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .brand {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+        }
+
+        .brand span {
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            color: var(--ink-3);
+        }
+
+        .back {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            color: var(--ink-2);
+            padding: 6px 13px;
+            border: 1px solid var(--line-2);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.55);
+            transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+        }
+
+        .back:hover,
+        .back:focus-visible {
+            color: var(--ink);
+            border-color: var(--ink);
+            background: #fff;
+            outline: none;
+        }
+
+        .back .arrow {
+            display: inline-block;
+            transition: transform 0.18s ease;
+        }
+
+        .back:hover .arrow,
+        .back:focus-visible .arrow {
+            transform: translateX(-2px);
+        }
+
+        main {
+            padding-top: clamp(48px, 8vw, 96px);
+            padding-bottom: clamp(56px, 9vw, 112px);
+        }
+
+        .eyebrow {
+            font-size: 11px;
+            letter-spacing: 0.24em;
+            color: var(--ink-3);
+        }
+
+        h1 {
+            margin-top: 14px;
+            font-size: clamp(40px, 7vw, 72px);
+            font-weight: 650;
+            line-height: 1.1;
+            letter-spacing: -0.01em;
+        }
+
+        .lead {
+            max-width: 34em;
+            margin-top: 20px;
+            font-size: 16px;
+            color: var(--ink-2);
+        }
+
+        .privacy {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 18px;
+            padding: 6px 12px;
+            border: 1px solid var(--line-2);
+            border-radius: 999px;
+            font-size: 12px;
+            color: var(--ink-3);
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .privacy::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #2E7D4F;
+        }
+
+        .tool-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px 24px;
+            flex-wrap: wrap;
+            margin-top: clamp(40px, 6vw, 64px);
+            margin-bottom: 18px;
+        }
+
+        .tool-head h2 {
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+        }
+
+        .tool-head h2 span {
+            margin-left: 8px;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.18em;
+            color: var(--ink-3);
+        }
+
+        .tool-count {
+            font-size: 12px;
+            color: var(--ink-3);
+        }
+
+        .tool-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        .tool-card {
+            display: flex;
+            flex-direction: column;
+            min-height: 240px;
+            padding: 26px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .tool-card:hover,
+        .tool-card:focus-visible {
+            border-color: var(--ink);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(22, 22, 21, 0.07);
+            outline: none;
+        }
+
+        .swatches {
+            display: grid;
+            grid-template-columns: repeat(4, 16px);
+            gap: 4px;
+            margin-bottom: 22px;
+        }
+
+        .swatches span {
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+        }
+
+        .tool-card h3 {
+            font-size: 21px;
+            font-weight: 600;
+            line-height: 1.35;
+        }
+
+        .tool-en {
+            margin-top: 4px;
+            font-size: 11px;
+            letter-spacing: 0.14em;
+            color: var(--ink-3);
+        }
+
+        .tool-desc {
+            max-width: 42em;
+            margin-top: 14px;
+            font-size: 14px;
+            color: var(--ink-2);
+            flex: 1;
+        }
+
+        .open {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 24px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--red);
+        }
+
+        .open::after {
+            content: '→';
+            transition: transform 0.2s ease;
+        }
+
+        .tool-card:hover .open::after {
+            transform: translateX(3px);
+        }
+
+        footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px 20px;
+            padding-top: 24px;
+            padding-bottom: 36px;
+            border-top: 1px solid var(--line);
+            font-size: 12px;
+            color: var(--ink-3);
+        }
+
+        footer a {
+            color: var(--ink-2);
+            border-bottom: 1px solid transparent;
+        }
+
+        footer a:hover {
+            border-color: var(--ink-2);
+        }
+
+        @media (max-width: 680px) {
+            .tool-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tool-card {
+                min-height: 0;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+    <link rel="prefetch" href="https://benzone.cn/">
+</head>
+<body>
+    <div class="wrap">
+        <header>
+            <a class="brand" href="https://benzone.cn/">苯真空间 <span>BENZONE TOOLS</span></a>
+            <a class="back" href="https://benzone.cn/"><span class="arrow" aria-hidden="true">←</span>返回主页</a>
+        </header>
+    </div>
+
+    <main class="wrap">
+        <p class="eyebrow">TOOLS / 苯真空间</p>
+        <h1>工具集</h1>
+        <p class="lead">一些在浏览器里直接用的小工具，围绕设计与前端工作中的细碎需求持续添加。</p>
+        <p class="privacy">全部在本地运算，输入与文件不会上传</p>
+
+        <div class="tool-head">
+            <h2>全部工具 <span>ALL TOOLS</span></h2>
+            <span class="tool-count">01 个工具 · 持续更新</span>
+        </div>
+
+        <section class="tool-grid" aria-label="工具列表">
+            <a class="tool-card" href="./hex-color-lab/">
+                <div class="swatches" aria-hidden="true">
+                    <span style="background:#E4002B"></span>
+                    <span style="background:#FFCD00"></span>
+                    <span style="background:#005EB8"></span>
+                    <span style="background:#161615"></span>
+                </div>
+                <h3>色值对照台</h3>
+                <p class="tool-en">HEX → RGB / CMYK / PANTONE</p>
+                <p class="tool-desc">输入 HEX 色值，实时换算 RGB 与近似 CMYK，并按光面印刷、胶版纸印刷、纺织软装三套潘通色卡分别推荐最接近的色号。</p>
+                <span class="open">打开工具</span>
+            </a>
+        </section>
+    </main>
+
+    <footer class="wrap">
+        <span>© 2026 苯真空间 Benzone</span>
+        <a href="https://benzone.cn/">benzone.cn</a>
+    </footer>
+</body>
+</html>

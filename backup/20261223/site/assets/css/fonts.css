@@ -1,0 +1,104 @@
+@font-face {
+    font-family: 'Kingsoft';
+    src: url('../fonts/kingsoft-cloud-font.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Siyuan';
+    src: url('../fonts/source-han-serif-cn-regular.otf') format('opentype');
+}
+
+@font-face {
+    font-family: 'Harmony';
+    src: url('../fonts/harmonyos-sans-sc-regular.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Smiley';
+    src: url('../fonts/smiley-sans-oblique.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Libre';
+    src: url('../fonts/libre-baskerville-regular.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Hanson';
+    src: url('../fonts/hanson.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Yellowtail';
+    src: url('../fonts/yellowtail-regular.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Lixuke';
+    src: url('../fonts/lixuke.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Roboto';
+    src: url('../fonts/roboto-regular.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Titil';
+    src: url('../fonts/titillium-web-regular.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Douyu';
+    src: url('../fonts/douyu-font.otf') format('opentype');
+}
+
+@font-face {
+    font-family: 'Dakai';
+    src: url('../fonts/alimama-dongfang-dakai-regular.ttf') format('Truetype');
+}
+
+@font-face {
+    font-family: 'Daoli';
+    src: url('../fonts/alimama-daoli-ti.ttf') format('Truetype');
+}
+
+.Siyuan{
+	font-family: 'Siyuan';
+}
+
+.Libre{
+	font-family: 'Libre';
+}
+
+.Yellowtail{
+	font-family: 'Yellowtail';
+}
+
+.Hanson{
+	font-family: 'Hanson';
+}
+
+.Lixuke{
+	font-family: 'Lixuke';
+}
+
+.Roboto{
+	font-family: 'Roboto';
+}
+
+.Titil{
+	font-family: 'Titil';
+}
+
+.Douyu{
+	font-family: 'Douyu';
+}
+
+.Dakai{
+	font-family: 'Dakai';
+}
+
+.Daoli{
+	font-family: 'Daoli';
+}

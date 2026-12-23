@@ -1,0 +1,170 @@
+/* 作品详情页 */
+.work-page {
+    padding-top: 64px;
+}
+
+.head {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    z-index: 20;
+    background: rgba(24, 24, 24, 0.88);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(240, 240, 240, 0.12);
+}
+
+.head-link {
+    display: block;
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+    line-height: 64px;
+    font-size: 14px;
+    color: var(--ink-soft);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.head-link a {
+    color: var(--ink);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.25s ease;
+}
+
+.head-link a:hover,
+.head-link a:focus-visible {
+    border-color: var(--ink);
+    outline: none;
+}
+
+.head-link .sep {
+    margin: 0 4px;
+    color: #6E6C67;
+}
+
+.page {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+}
+
+.article {
+    padding: clamp(40px, 7vw, 80px) 0 72px;
+}
+
+.article-title {
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+}
+
+.article > img {
+    width: 100%;
+    max-width: 920px;
+    height: auto;
+    margin: 28px auto 0;
+    border-radius: 2px;
+}
+
+.article > .header:first-of-type {
+    margin-top: 40px;
+}
+
+.header {
+    margin-top: 44px;
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+}
+
+.text {
+    margin-top: 12px;
+    font-size: 16px;
+    line-height: 1.85;
+    text-align: justify;
+    color: #B5B3AD;
+}
+
+.color-palette {
+    margin: 20px 0 4px;
+}
+
+.color-palette img {
+    width: 100%;
+    max-width: 920px;
+    height: auto;
+    margin: 0;
+    border-radius: 2px;
+}
+
+.font-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 24px 40px;
+    margin-top: 10px;
+}
+
+.font-style {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.small-title {
+    font-size: 12px;
+    color: #8F8D86;
+    margin-bottom: 4px;
+}
+
+.font-names {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.font-name {
+    font-size: 24px;
+    line-height: 1.5;
+    font-weight: 500;
+    color: var(--ink);
+}
+
+.font-name.Harmony {
+    font-family: 'Harmony', sans-serif;
+}
+
+.seperator {
+    color: #77756F;
+    font-size: 18px;
+}
+
+.pictures .header {
+    margin-top: 48px;
+}
+
+.pictures img,
+.color-palette img,
+.article > img {
+    transition: opacity 0.3s ease;
+}
+
+.pictures img {
+    width: 100%;
+    max-width: 920px;
+    height: auto;
+    margin: 28px auto 0;
+    border-radius: 2px;
+}
+
+.end {
+    height: 1px;
+}
