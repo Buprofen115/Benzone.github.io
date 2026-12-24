@@ -13,16 +13,6 @@
         font-size: 18px;
     }
 
-    .entry {
-        flex-wrap: wrap;
-        gap: 6px 14px;
-        padding: 20px 2px;
-    }
-
-    .entry .arrow {
-        margin-left: auto;
-    }
-
     .list-tools {
         gap: 12px;
     }

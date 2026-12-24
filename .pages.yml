@@ -28,25 +28,6 @@ content:
       - name: tagline
         label: 首屏短句
         type: string
-      - name: entries
-        label: 首屏入口（设计 / 策划 / 工具）
-        type: object
-        list: true
-        fields:
-          - name: order
-            label: 排序（数字越小越靠前）
-            type: number
-          - name: name
-            label: 入口名称
-            type: string
-            required: true
-          - name: sub
-            label: 英文副标
-            type: string
-          - name: href
-            label: 链接地址
-            type: string
-            required: true
       - name: footer
         label: 页脚版权
         type: string

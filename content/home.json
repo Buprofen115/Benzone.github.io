@@ -4,25 +4,5 @@
   "title": "苯真空间",
   "en": "BENZONE",
   "tagline": "Per aspera ad astra.",
-  "entries": [
-    {
-      "order": 1,
-      "name": "设计",
-      "sub": "Design Works",
-      "href": "/works/presentation/"
-    },
-    {
-      "order": 2,
-      "name": "策划",
-      "sub": "Strategy & Proposal",
-      "href": "/works/strategy/"
-    },
-    {
-      "order": 3,
-      "name": "工具",
-      "sub": "Tools",
-      "href": "https://tools.benzone.cn/"
-    }
-  ],
   "footer": "© 2026 苯真空间 Benzone"
 }

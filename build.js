@@ -101,17 +101,6 @@ ${navItem('tools', 'https://tools.benzone.cn/', '工具 ↗')}
 /* ---------------- 首页（入口页） ---------------- */
 
 function renderHome() {
-  const entries = sortByOrder(Array.isArray(home.entries) ? home.entries : [])
-    .map(
-      (entry, index) => `            <a class="entry" href="${esc(entry.href)}">
-                <span class="no">${pad2(index + 1)}</span>
-                <span class="name">${esc(entry.name)}</span>
-                <span class="sub">${esc(entry.sub)}</span>
-                <span class="arrow" aria-hidden="true">→</span>
-            </a>`
-    )
-    .join('\n');
-
   return `<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -133,10 +122,6 @@ function renderHome() {
         <h1 class="home-title">${esc(home.title)}</h1>
         <p class="home-en">${esc(home.en)}</p>
         <p class="home-tagline">${esc(home.tagline)}</p>
-
-        <nav class="entries" aria-label="内容入口">
-${entries}
-        </nav>
     </main>
 
     <footer class="site-footer">

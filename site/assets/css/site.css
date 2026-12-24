@@ -89,12 +89,22 @@ a {
     border-color: var(--ink);
 }
 
-/* 首屏文字（首页入口页） */
+/* 首屏文字（首页） */
+body.home {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
 .gateway {
+    flex: 1 0 auto;
     width: 100%;
-    max-width: var(--max);
-    margin: 0 auto;
-    padding: clamp(56px, 11vw, 132px) var(--gutter) clamp(40px, 6vw, 72px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: clamp(40px, 8vh, 96px) var(--gutter);
 }
 
 .home-title {
@@ -107,6 +117,7 @@ a {
 
 .home-en {
     margin-top: 16px;
+    padding-left: 0.36em; /* 抵消字距造成的左偏 */
     font-family: 'Titil', 'Harmony', sans-serif;
     font-size: 12px;
     letter-spacing: 0.36em;
@@ -120,60 +131,10 @@ a {
     color: var(--ink-soft);
 }
 
-.entries {
-    margin-top: clamp(56px, 9vw, 104px);
-    border-top: 1px solid var(--line);
-}
-
-.entry {
-    display: flex;
-    align-items: baseline;
-    gap: 22px;
-    padding: 26px 4px;
-    border-bottom: 1px solid var(--line);
-    transition: padding-left 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
-}
-
-.entry:hover,
-.entry:focus-visible {
-    padding-left: 14px;
-    background: rgba(240, 240, 240, 0.035);
-    outline: none;
-}
-
-.entry .no {
-    font-family: 'Titil', 'Harmony', sans-serif;
-    font-size: 12px;
-    letter-spacing: 0.16em;
-    color: var(--muted);
-    min-width: 26px;
-}
-
-.entry .name {
-    font-size: clamp(20px, 2.6vw, 28px);
-    font-weight: 500;
-    letter-spacing: 0.06em;
-}
-
-.entry .sub {
-    font-family: 'Titil', 'Harmony', sans-serif;
-    font-size: 11px;
-    letter-spacing: 0.22em;
-    color: var(--muted);
-    text-transform: uppercase;
-}
-
-.entry .arrow {
-    margin-left: 6px;
-    font-size: 15px;
-    color: var(--muted);
-    transition: transform 0.25s ease, color 0.25s ease;
-}
-
-.entry:hover .arrow,
-.entry:focus-visible .arrow {
-    transform: translateX(5px);
-    color: var(--ink);
+/* 首页页脚：居中、去分割线 */
+body.home .site-footer {
+    justify-content: center;
+    border-top: 0;
 }
 
 /* 列表页 */
