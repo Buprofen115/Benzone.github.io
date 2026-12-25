@@ -39,6 +39,7 @@
 ├── tools/                         # tools.benzone.cn 工具站（Worker：benzone-tools）
 │   ├── index.html                 # 生成物：工具集列表页
 │   ├── hex-color-lab/index.html   # 色值对照台，单文件自包含
+│   ├── network-status/index.html  # 网络状态检测台，单文件自包含
 │   └── wrangler.jsonc
 ├── backup/                        # 文本与代码快照（按日期分目录，不含字体与图片）
 ├── wrangler.jsonc                 # 主站配置：assets.directory 指向 ./site
