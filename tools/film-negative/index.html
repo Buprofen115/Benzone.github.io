@@ -60,7 +60,7 @@
   .btn.sm{padding:7px 11px; font-size:12px; border-radius:7px}
   .btn.primary{background:var(--accent); color:#1a0e04; font-weight:600}
   .btn.wide{width:100%; padding:11px}
-  /* 片基吸管：琥珀色；白平衡吸管：蓝色 */
+  /* 片基框选：琥珀色；白平衡吸管：蓝色 */
   .btn.pick{border:1px solid var(--accent); color:var(--accent); background:transparent}
   .btn.pick:hover{background:rgba(255,154,77,.12); filter:none}
   .btn.pick.active{background:var(--accent); color:#1a0e04; font-weight:600}
@@ -94,10 +94,18 @@
 
   /* ---------- 画布 ---------- */
   .viewer{width:100%; display:flex; flex-direction:column; align-items:center; gap:12px}
+  .viewport{
+    position:relative; overflow:hidden; flex:none; max-width:100%; line-height:0;
+  }
+  .viewport.zoomed{cursor:grab}
+  .viewport.panning, .viewport.panning .canvas-wrap{cursor:grabbing}
+  .viewport.pick-base{outline:2px solid var(--accent); outline-offset:4px}
+  .viewport.pick-wb{outline:2px solid var(--wb); outline-offset:4px}
   .canvas-wrap{
     position:relative; display:inline-block; line-height:0; max-width:100%;
     box-shadow:0 22px 70px rgba(0,0,0,.6);
-    --split:42%;
+    transform-origin:0 0;
+    --split:42%; --z:1; --zinv:1;
   }
   #srcCanvas{display:block; max-width:100%; max-height:calc(100vh - 210px); width:auto; height:auto; background:#000}
   .after{position:absolute; inset:0; clip-path:inset(0 0 0 var(--split)); pointer-events:none}
@@ -106,30 +114,38 @@
   .tag{
     position:absolute; top:12px; padding:4px 9px; border-radius:5px;
     font-size:11px; letter-spacing:.1em; line-height:1.4; color:#fff;
-    background:rgba(0,0,0,.55); pointer-events:none; user-select:none;
+    background:rgba(0,0,0,.55); pointer-events:none; user-select:none; z-index:2;
   }
   .tag-l{left:12px}
   .tag-r{right:12px}
 
+  .marquee{
+    position:absolute; left:0; top:0; width:0; height:0; z-index:4; pointer-events:none;
+    border:calc(1.5px * var(--zinv,1)) solid var(--accent);
+    background:rgba(255,154,77,.16);
+    box-shadow:0 0 0 calc(1px * var(--zinv,1)) rgba(0,0,0,.35);
+  }
+
   .divider{
-    position:absolute; top:0; bottom:0; left:var(--split); width:30px; margin-left:-15px;
+    position:absolute; top:0; bottom:0; left:var(--split);
+    width:calc(30px * var(--zinv,1)); margin-left:calc(-15px * var(--zinv,1));
     cursor:ew-resize; touch-action:none; z-index:3;
   }
   .divider::before{
-    content:""; position:absolute; top:0; bottom:0; left:50%; width:2px; margin-left:-1px;
-    background:rgba(255,255,255,.92); box-shadow:0 0 0 1px rgba(0,0,0,.28);
+    content:""; position:absolute; top:0; bottom:0; left:50%;
+    width:calc(2px * var(--zinv,1)); margin-left:calc(-1px * var(--zinv,1));
+    background:rgba(255,255,255,.92); box-shadow:0 0 0 calc(1px * var(--zinv,1)) rgba(0,0,0,.28);
   }
   .grip{
     position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
-    width:36px; height:36px; border-radius:50%;
-    background:rgba(16,18,22,.88); border:1px solid rgba(255,255,255,.42);
+    width:calc(36px * var(--zinv,1)); height:calc(36px * var(--zinv,1)); border-radius:50%;
+    background:rgba(16,18,22,.88); border:calc(1px * var(--zinv,1)) solid rgba(255,255,255,.42);
     display:flex; align-items:center; justify-content:center; color:#fff;
-    box-shadow:0 4px 14px rgba(0,0,0,.45);
+    box-shadow:0 calc(4px * var(--zinv,1)) calc(14px * var(--zinv,1)) rgba(0,0,0,.45);
   }
+  .grip svg{display:block; width:calc(16px * var(--zinv,1)); height:calc(12px * var(--zinv,1))}
   .canvas-wrap.pick{cursor:crosshair}
   .canvas-wrap.pick .divider{display:none}
-  .canvas-wrap.pick-base{outline:2px solid var(--accent); outline-offset:4px}
-  .canvas-wrap.pick-wb{outline:2px solid var(--wb); outline-offset:4px}
 
   .meta{display:flex; align-items:center; gap:14px; font-size:12px; color:var(--sub); flex-wrap:wrap; justify-content:center}
   .meta .pill{
@@ -139,6 +155,14 @@
   .meta .pill.wb{
     color:var(--wb); border-color:rgba(95,184,255,.45); background:rgba(95,184,255,.1);
   }
+  .meta .zoom{
+    font-family:inherit; line-height:1.5; cursor:pointer;
+    color:#c3c8cf; border:1px solid var(--line2); background:rgba(255,255,255,.04);
+    padding:4px 10px; border-radius:999px; font-size:12px;
+    transition:color .15s, border-color .15s, background .15s;
+  }
+  .meta .zoom:hover{color:#fff; border-color:rgba(255,154,77,.5)}
+  .meta .zoom.on{color:var(--accent); border-color:rgba(255,154,77,.45); background:rgba(255,154,77,.08)}
 
   /* ---------- 右侧面板 ---------- */
   aside.panel{
@@ -253,22 +277,27 @@
     </div>
 
     <div class="viewer" id="viewer" hidden>
-      <div class="canvas-wrap" id="wrap">
-        <canvas id="srcCanvas"></canvas>
-        <div class="after" id="after"><canvas id="dstCanvas"></canvas></div>
+      <div class="viewport" id="viewport">
+        <div class="canvas-wrap" id="wrap">
+          <canvas id="srcCanvas"></canvas>
+          <div class="after" id="after"><canvas id="dstCanvas"></canvas></div>
+          <div class="marquee" id="marquee" hidden></div>
+          <div class="divider" id="divider" title="拖动对比">
+            <span class="grip">
+              <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2L1 6l4 4M11 2l4 4-4 4"/></svg>
+            </span>
+          </div>
+        </div>
         <span class="tag tag-l">原片（负片）</span>
         <span class="tag tag-r">还原（正片）</span>
-        <div class="divider" id="divider" title="拖动对比">
-          <span class="grip">
-            <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2L1 6l4 4M11 2l4 4-4 4"/></svg>
-          </span>
-        </div>
       </div>
       <div class="meta">
         <span id="metaName"></span>
         <span id="metaDim"></span>
         <span>拖动中线对比</span>
-        <span class="pill" id="pickHint" hidden>吸管已开启：点击画面中的片基</span>
+        <span>滚轮缩放</span>
+        <button class="zoom" id="zoomReset" type="button" title="滚轮缩放画面，放大后拖动平移；点击恢复适应窗口">缩放 100%</button>
+        <span class="pill" id="pickHint" hidden>片基框选：拖拽框选未曝光的片边</span>
       </div>
     </div>
   </section>
@@ -294,8 +323,7 @@
           </div>
         </div>
         <div class="btn-row">
-          <button class="btn sm ghost" id="btnAutoBase">自动估算</button>
-          <button class="btn sm pick" id="btnPick">片基吸管</button>
+          <button class="btn sm pick" id="btnPick">片基框选</button>
         </div>
         <p class="tip" id="baseTip"></p>
       </section>
@@ -347,7 +375,10 @@ var srcCanvas = el('srcCanvas'), dstCanvas = el('dstCanvas');
 var srcCtx = srcCanvas.getContext('2d', {willReadFrequently:true});
 var dstCtx = dstCanvas.getContext('2d');
 var wrap = el('wrap'), drop = el('drop'), viewer = el('viewer'), divider = el('divider');
+var viewport = el('viewport'), marquee = el('marquee');
 var panelEmpty = el('panelEmpty'), panelCtrl = el('panelCtrl');
+
+function clampNum(v, a, b){ return v < a ? a : (v > b ? b : v); }
 
 /* ============ 色彩表 ============ */
 // sRGB 8bit → 线性光
@@ -377,18 +408,19 @@ function encByte(lin){
 
 /* ============ 状态 ============ */
 var DEFAULTS = { ev:0, contrast:0, temp:0, tint:0, sat:0 };
+var BASE_DEFAULT = { r:0.82, g:0.42, b:0.13 };   // 通用估值，框选片边后按实际底片计算
 var S = {
   w:0, h:0,
   src:null, dst:null,        // 全分辨率 ImageData
   prev:null, prevCtx:null, prevSrc:null, prevDst:null, // 预览缓冲（最长边 1400）
   hist:null,                 // [hr,hg,hb] 8bit 直方图
-  autoBase:{r:0.82,g:0.42,b:0.13},
   base:{r:0.82,g:0.42,b:0.13},   // 线性光下的片基
   dmax:{r:2,g:1.7,b:1.15},       // 各通道白点密度
   picked:false,
   params:Object.assign({}, DEFAULTS),
   pick:null,
   split:0.42,
+  zoom:{ z:1, tx:0, ty:0 },
   name:''
 };
 
@@ -397,12 +429,6 @@ function buildHist(data){
   var hr = new Uint32Array(256), hg = new Uint32Array(256), hb = new Uint32Array(256);
   for (var i=0;i<data.length;i+=4){ hr[data[i]]++; hg[data[i+1]]++; hb[data[i+2]]++; }
   return [hr, hg, hb];
-}
-// 从高到低累计，取比例 frac 处的字节值（frac=0.004 → 99.6 百分位）
-function percentileHigh(h, n, frac){
-  var target = Math.max(1, n*frac), c = 0;
-  for (var v=255; v>=0; v--){ c += h[v]; if (c >= target) return v; }
-  return 0;
 }
 // 白点密度：从最暗端累计 0.5% 像素处的密度（跳过纯黑 0~2，避免遮幅黑边干扰）
 function computeDmax(){
@@ -538,6 +564,8 @@ function showLoaded(name, W, H){
   el('metaName').textContent = name || '未命名';
   el('metaDim').textContent = W + ' × ' + H;
   el('panelCtrl').style.display = 'flex';
+  S.zoom.z = 1; S.zoom.tx = 0; S.zoom.ty = 0;
+  applyZoom();
 }
 
 function loadViaImg(file){
@@ -579,15 +607,9 @@ function ingest(source, name){
     S.prevSrc = S.prevCtx.getImageData(0, 0, pw, ph);
     S.prevDst = S.prevCtx.createImageData(pw, ph);
 
-    // 直方图与自动片基（各通道最亮的 0.4%）
+    // 直方图（用于白点密度）；片基先给通用估值，由用户框选片边确定
     S.hist = buildHist(img.data);
-    var n = W*H, auto = {}, keys = ['r','g','b'];
-    for (var ci=0; ci<3; ci++){
-      var v = percentileHigh(S.hist[ci], n, 0.004);
-      auto[keys[ci]] = Math.max(LIN[v], 0.02);
-    }
-    S.autoBase = auto;
-    S.base = { r:auto.r, g:auto.g, b:auto.b };
+    S.base = { r:BASE_DEFAULT.r, g:BASE_DEFAULT.g, b:BASE_DEFAULT.b };
     S.picked = false;
     S.params = Object.assign({}, DEFAULTS);
     S.name = name || '';
@@ -623,22 +645,30 @@ function updateBaseUI(){
 }
 
 // mode: null | 'base' | 'wb'
+function cancelBaseDrag(){
+  if (baseDrag){
+    try { wrap.releasePointerCapture(baseDrag.id); } catch(err){}
+    baseDrag = null;
+  }
+  marquee.hidden = true;
+}
 function setPick(mode){
+  cancelBaseDrag();
   S.pick = mode || null;
   var m = S.pick;
   wrap.classList.toggle('pick', !!m);
-  wrap.classList.toggle('pick-base', m === 'base');
-  wrap.classList.toggle('pick-wb', m === 'wb');
+  viewport.classList.toggle('pick-base', m === 'base');
+  viewport.classList.toggle('pick-wb', m === 'wb');
   el('btnPick').classList.toggle('active', m === 'base');
   el('btnWbPick').classList.toggle('active', m === 'wb');
   var hint = el('pickHint');
   hint.hidden = !m;
   hint.classList.toggle('wb', m === 'wb');
-  if (m === 'base') hint.textContent = '片基吸管：点未曝光的片边';
+  if (m === 'base') hint.textContent = '片基框选：在片边上拖拽框出一块区域';
   else if (m === 'wb') hint.textContent = '白平衡吸管：点灰色或白色物体';
-  el('baseTip').textContent = m === 'base'
-    ? '点画面上没有影像的纯橙色片边。'
-    : '偏色时用吸管点片边，也可点“自动估算”。';
+  if (m === 'base') el('baseTip').textContent = '在无影像的橙色片边上按住拖拽，框选一小块区域；单击则取小范围平均。';
+  else if (S.picked) el('baseTip').textContent = '偏色时重新框选片边。';
+  else el('baseTip').textContent = '初始片基是通用估值；请在片边上拖拽框选一小块区域。';
   el('wbTip').hidden = true;
 }
 function wbWarn(msg){
@@ -647,30 +677,35 @@ function wbWarn(msg){
   w.hidden = false;
 }
 
-function sampleBaseAt(clientX, clientY){
-  var rect = srcCanvas.getBoundingClientRect();
-  if (!rect.width || !rect.height) return;
-  var x = Math.floor((clientX - rect.left)/rect.width * S.w);
-  var y = Math.floor((clientY - rect.top)/rect.height * S.h);
-  if (x < 0 || y < 0 || x >= S.w || y >= S.h) return;
-  var R = 4, d = S.src.data;
-  var sr = 0, sg = 0, sb = 0, cnt = 0;
-  for (var yy = Math.max(0, y-R); yy <= Math.min(S.h-1, y+R); yy++){
-    for (var xx = Math.max(0, x-R); xx <= Math.min(S.w-1, x+R); xx++){
-      var i = (yy*S.w + xx)*4;
+// 片基框选：对框内像素在线性光下求平均
+function applyBaseRegion(x0, y0, x1, y1){
+  if (!S.src) return false;
+  x0 = Math.max(0, Math.floor(x0)); y0 = Math.max(0, Math.floor(y0));
+  x1 = Math.min(S.w, Math.ceil(x1)); y1 = Math.min(S.h, Math.ceil(y1));
+  var rw = x1 - x0, rh = y1 - y0;
+  if (rw < 1 || rh < 1) return false;
+  // 大框按步长抽样，最多约 25 万点
+  var step = Math.max(1, Math.ceil(Math.sqrt((rw*rh) / 250000)));
+  var d = S.src.data, sr = 0, sg = 0, sb = 0, cnt = 0;
+  for (var yy = y0; yy < y1; yy += step){
+    var row = yy*S.w;
+    for (var xx = x0; xx < x1; xx += step){
+      var i = (row + xx)*4;
       sr += LIN[d[i]]; sg += LIN[d[i+1]]; sb += LIN[d[i+2]]; cnt++;
     }
   }
+  if (!cnt) return false;
   S.base = {
-    r: Math.max(sr/cnt, 0.02),
-    g: Math.max(sg/cnt, 0.02),
-    b: Math.max(sb/cnt, 0.02)
+    r: clampNum(sr/cnt, 0.02, 1),
+    g: clampNum(sg/cnt, 0.02, 1),
+    b: clampNum(sb/cnt, 0.02, 1)
   };
   S.picked = true;
   computeDmax();
   updateBaseUI();
   renderFull();
   setPick(null);
+  return true;
 }
 
 // 白平衡吸管：在正片域取中性参考，反解色温/色调
@@ -717,6 +752,144 @@ function sampleWbAt(clientX, clientY){
   if (clamped) wbWarn('已达色温/色调上限，剩余偏色手动微调');
 }
 
+/* ============ 缩放与平移 ============ */
+function applyZoom(){
+  var z = S.zoom.z;
+  if (!(z > 1.0001)){ z = 1; S.zoom.tx = 0; S.zoom.ty = 0; }
+  S.zoom.z = z;
+  if (z > 1){
+    var vw = viewport.clientWidth || 1, vh = viewport.clientHeight || 1;
+    S.zoom.tx = clampNum(S.zoom.tx, vw - vw*z, 0);
+    S.zoom.ty = clampNum(S.zoom.ty, vh - vh*z, 0);
+    wrap.style.transform = 'translate(' + S.zoom.tx.toFixed(2) + 'px,' + S.zoom.ty.toFixed(2) + 'px) scale(' + z.toFixed(4) + ')';
+  } else {
+    wrap.style.transform = '';
+  }
+  wrap.style.setProperty('--z', z.toFixed(4));
+  wrap.style.setProperty('--zinv', (1/z).toFixed(4));
+  viewport.classList.toggle('zoomed', z > 1);
+  var zr = el('zoomReset');
+  zr.textContent = '缩放 ' + Math.round(z*100) + '%';
+  zr.classList.toggle('on', z > 1);
+}
+function setZoom(z, tx, ty){
+  S.zoom.z = clampNum(z, 1, 8);
+  S.zoom.tx = tx || 0;
+  S.zoom.ty = ty || 0;
+  applyZoom();
+}
+function zoomAt(clientX, clientY, factor){
+  if (!S.src) return;
+  var vr = viewport.getBoundingClientRect();
+  var vw = viewport.clientWidth, vh = viewport.clientHeight;
+  if (!vw || !vh) return;
+  var vx = clampNum(clientX - vr.left, 0, vw), vy = clampNum(clientY - vr.top, 0, vh);
+  var z = S.zoom.z, nz = clampNum(z * factor, 1, 8);
+  var px = (vx - S.zoom.tx) / z, py = (vy - S.zoom.ty) / z;
+  setZoom(nz, vx - px*nz, vy - py*nz);
+}
+viewport.addEventListener('wheel', function(e){
+  if (!S.src || baseDrag) return;
+  e.preventDefault();
+  var dy = e.deltaY;
+  if (e.deltaMode === 1) dy *= 33;
+  else if (e.deltaMode === 2) dy *= 400;
+  dy = clampNum(dy, -300, 300);
+  zoomAt(e.clientX, e.clientY, Math.exp(-dy * (e.ctrlKey ? 0.01 : 0.0015)));
+}, { passive:false });
+el('zoomReset').addEventListener('click', function(){
+  if (S.src) setZoom(1, 0, 0);
+});
+var resizeTimer = 0;
+window.addEventListener('resize', function(){
+  if (!S.src) return;
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(function(){ if (S.src) setZoom(1, 0, 0); }, 80);
+});
+
+/* ============ 片基框选 / 拖动平移 ============ */
+var baseDrag = null, panState = null;
+
+function localPoint(clientX, clientY){
+  var r = srcCanvas.getBoundingClientRect();
+  var w = wrap.offsetWidth || 1, h = wrap.offsetHeight || 1;
+  if (!r.width || !r.height) return { x:0, y:0 };
+  return {
+    x: clampNum((clientX - r.left) / r.width * w, 0, w),
+    y: clampNum((clientY - r.top) / r.height * h, 0, h)
+  };
+}
+function drawMarquee(){
+  if (!baseDrag) return;
+  var x = Math.min(baseDrag.lx0, baseDrag.lx1), y = Math.min(baseDrag.ly0, baseDrag.ly1);
+  var w = Math.abs(baseDrag.lx1 - baseDrag.lx0), h = Math.abs(baseDrag.ly1 - baseDrag.ly0);
+  marquee.style.left = x.toFixed(2) + 'px';
+  marquee.style.top = y.toFixed(2) + 'px';
+  marquee.style.width = w.toFixed(2) + 'px';
+  marquee.style.height = h.toFixed(2) + 'px';
+  marquee.hidden = false;
+}
+function finishBaseDrag(d){
+  if (!S.src) return;
+  var bw = wrap.offsetWidth || 1, bh = wrap.offsetHeight || 1;
+  var x0 = Math.min(d.lx0, d.lx1), x1 = Math.max(d.lx0, d.lx1);
+  var y0 = Math.min(d.ly0, d.ly1), y1 = Math.max(d.ly0, d.ly1);
+  if ((x1 - x0) < 3 && (y1 - y0) < 3){
+    // 单击：取中心附近小范围平均
+    var ix = ((x0 + x1) / 2) / bw * S.w, iy = ((y0 + y1) / 2) / bh * S.h;
+    var r = Math.max(4, Math.round(Math.min(S.w, S.h) * 0.005));
+    applyBaseRegion(ix - r, iy - r, ix + r + 1, iy + r + 1);
+  } else {
+    applyBaseRegion(x0 / bw * S.w, y0 / bh * S.h, x1 / bw * S.w, y1 / bh * S.h);
+  }
+}
+wrap.addEventListener('pointerdown', function(e){
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  if (divider.contains(e.target)) return;
+  if (S.pick === 'base'){
+    if (!S.src) return;
+    e.preventDefault();
+    var p = localPoint(e.clientX, e.clientY);
+    baseDrag = { id:e.pointerId, lx0:p.x, ly0:p.y, lx1:p.x, ly1:p.y };
+    try { wrap.setPointerCapture(e.pointerId); } catch(err){}
+    drawMarquee();
+    return;
+  }
+  if (!S.pick && S.zoom.z > 1){
+    e.preventDefault();
+    panState = { id:e.pointerId, cx:e.clientX, cy:e.clientY, tx:S.zoom.tx, ty:S.zoom.ty };
+    try { wrap.setPointerCapture(e.pointerId); } catch(err){}
+    viewport.classList.add('panning');
+  }
+});
+wrap.addEventListener('pointermove', function(e){
+  if (baseDrag && e.pointerId === baseDrag.id){
+    var p = localPoint(e.clientX, e.clientY);
+    baseDrag.lx1 = p.x; baseDrag.ly1 = p.y;
+    drawMarquee();
+    return;
+  }
+  if (panState && e.pointerId === panState.id){
+    setZoom(S.zoom.z, panState.tx + (e.clientX - panState.cx), panState.ty + (e.clientY - panState.cy));
+  }
+});
+function endWrapPointer(e, cancel){
+  if (baseDrag && e.pointerId === baseDrag.id){
+    var d = baseDrag;
+    baseDrag = null;
+    try { wrap.releasePointerCapture(d.id); } catch(err){}
+    marquee.hidden = true;
+    if (!cancel) finishBaseDrag(d);
+  }
+  if (panState && e.pointerId === panState.id){
+    panState = null;
+    viewport.classList.remove('panning');
+    try { wrap.releasePointerCapture(e.pointerId); } catch(err){}
+  }
+}
+wrap.addEventListener('pointerup', function(e){ endWrapPointer(e, false); });
+wrap.addEventListener('pointercancel', function(e){ endWrapPointer(e, true); });
+
 /* ============ 对比分割线 ============ */
 function setSplit(v){
   S.split = Math.max(0, Math.min(1, v));
@@ -740,8 +913,7 @@ divider.addEventListener('pointerdown', function(e){
   divider.addEventListener('pointercancel', up);
 });
 wrap.addEventListener('click', function(e){
-  if (S.pick === 'base') sampleBaseAt(e.clientX, e.clientY);
-  else if (S.pick === 'wb') sampleWbAt(e.clientX, e.clientY);
+  if (S.pick === 'wb') sampleWbAt(e.clientX, e.clientY);
 });
 
 /* ============ 控件 ============ */
@@ -785,15 +957,6 @@ el('btnReset').addEventListener('click', function(){
   syncSliders();
   el('wbTip').hidden = true;
   setPick(null);
-  renderFull();
-});
-el('btnAutoBase').addEventListener('click', function(){
-  if (!S.src) return;
-  S.base = { r:S.autoBase.r, g:S.autoBase.g, b:S.autoBase.b };
-  S.picked = false;
-  setPick(null);
-  computeDmax();
-  updateBaseUI();
   renderFull();
 });
 el('btnPick').addEventListener('click', function(){
